@@ -1,0 +1,155 @@
+.seat-map-container {
+  background: var(--surface-color);
+  border-radius: var(--border-radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.bus-front {
+  background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+  color: #475569;
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 40px 40px 10px 10px;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  letter-spacing: 0.2em;
+  position: relative;
+  box-shadow: inset 0 -5px 15px rgba(0,0,0,0.05);
+}
+
+.bus-front::after {
+  content: 'Volante';
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #94a3b8;
+  color: white;
+  font-size: 0.6rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 50px;
+  letter-spacing: 0;
+}
+
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  justify-items: center;
+  position: relative;
+}
+
+/* El pasillo del medio */
+.seats-grid::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 40px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.02) 10px,
+    rgba(0,0,0,0.02) 20px
+  );
+  z-index: 0;
+}
+
+.seat {
+  width: 60px;
+  height: 70px;
+  border-radius: 12px 12px 6px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05), inset 0 4px 0 rgba(255,255,255,0.5);
+  position: relative;
+  z-index: 1;
+}
+
+/* Simulación de reposabrazos */
+.seat::before, .seat::after {
+  content: '';
+  position: absolute;
+  top: 15px; bottom: 15px; width: 4px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 2px;
+}
+.seat::before { left: -2px; }
+.seat::after { right: -2px; }
+
+.seat.disponible {
+  background: #fff;
+  border: 2px solid var(--success);
+  color: var(--success);
+}
+
+.seat.disponible:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 15px rgba(16, 185, 129, 0.2);
+  background: var(--success-bg);
+}
+
+.seat.selected {
+  background: var(--danger);
+  color: white;
+  border: 2px solid #dc2626;
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 10px 20px rgba(239, 68, 68, 0.4);
+  animation: pulseRed 1.5s ease infinite;
+}
+
+@keyframes pulseRed {
+  0%, 100% { box-shadow: 0 10px 20px rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 10px 30px rgba(239, 68, 68, 0.6); }
+}
+
+.seat.ocupado {
+  background: var(--occupied);
+  color: white;
+  border: 2px solid #64748b;
+  cursor: not-allowed;
+  opacity: 0.8;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.legend {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: var(--background);
+  border-radius: 50px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.legend-color {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.legend-color.disponible { 
+  background: #fff; 
+  border: 2px solid var(--success); 
+}
+.legend-color.ocupado { 
+  background: var(--occupied); 
+  border: 2px solid #64748b; 
+}
